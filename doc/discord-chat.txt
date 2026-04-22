@@ -1,0 +1,51 @@
+*discord-chat.nvim* Show Discord channel chat in a floating Neovim buffer
+
+==============================================================================
+CONTENTS                                                    *discord-chat-toc*
+
+1. Introduction                                 |discord-chat-introduction|
+2. Setup                                               |discord-chat-setup|
+3. Commands                                         |discord-chat-commands|
+
+==============================================================================
+INTRODUCTION                                      *discord-chat-introduction*
+
+discord-chat.nvim polls the Discord HTTP API for recent messages from a single
+channel and renders them in a scratch floating window.
+
+This plugin requires:
+  - Neovim 0.10+
+  - `curl` in PATH
+  - A Discord bot token with access to the target channel
+
+==============================================================================
+SETUP                                                    *discord-chat-setup*
+
+Lua example:
+
+>
+  require("discord-chat").setup({
+    token = vim.env.DISCORD_BOT_TOKEN,
+    channel_id = "123456789012345678",
+    poll_interval = 5000,
+    message_limit = 25,
+    mappings = {
+      toggle = "<leader>dc",
+      refresh = "<leader>dr",
+    },
+    float = {
+      width = 80,
+      height = 20,
+      border = "rounded",
+    },
+  })
+<
+
+==============================================================================
+COMMANDS                                              *discord-chat-commands*
+
+:DiscordChatToggle    Open or close the floating chat window.
+:DiscordChatRefresh   Fetch the latest messages immediately.
+
+==============================================================================
+vim:tw=78:ts=8:noet:ft=help:norl:
